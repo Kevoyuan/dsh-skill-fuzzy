@@ -47,15 +47,21 @@
   color: var(--dsw-alias-label-secondary);
 }
 
-/* Global override of the upstream MenuView row cap (element selectors pass
- * through CSS Modules unhashed): .itemName carries max-width:40% +
- * text-overflow:ellipsis + nowrap for the name-plus-description row layout.
- * This plugin's skill rows are name-only — exactly the rows whose sole span
- * is the name (`:only-child`; rows with an icon or a description span have
- * more children and stay capped). Cap the name at ~30 letters and let
- * longer hyphenated names wrap to a second line instead of widening the
- * menu or showing an ellipsis. */
-[role='listbox'] [role='option'] > span:only-child {
+/* Global overrides of the upstream MenuView row layout (element selectors
+ * pass through CSS Modules unhashed). Uniform name-only rows for every
+ * group: the command group's inline description span is hidden (this
+ * plugin's preview panel owns description display for all groups), and each
+ * row's first span — the name — is capped at ~30 letters with wrapping
+ * instead of widening the menu or showing an ellipsis.
+ *
+ * Structural assumption: option rows are [name] or [name, description] —
+ * the upstream command source sets no icon span today. Re-check this rule
+ * when syncing with upstream if icon-bearing rows appear. */
+[role='listbox'] [role='option'] > span + span {
+  display: none;
+}
+
+[role='listbox'] [role='option'] > span:first-child {
   max-width: 30ch;
   white-space: normal;
   overflow-wrap: anywhere;
