@@ -1,0 +1,20 @@
+# dsh-skill-fuzzy bundle patch.
+#
+# Installed through the dsh CLI:
+#
+#   dsh plugin --profile <name> add ./dsh-skill-fuzzy
+#
+# …the command appends this package to dsh.profile.bundles, and the profile
+# boot merges this patch after dsh-base and dsh-web-app, so:
+#
+# 1. the built-in web skill source row (ui-skill, prefix-match filtering) is
+#    disabled — disabling (rather than hoping it disappears) is the pattern
+#    dsh-web-app itself uses against dsh-base rows;
+# 2. this package's row takes over: same '/' source name "skill" (order 2),
+#    same pick behavior, plus fuzzy matching and a description preview panel.
+- id: ui-skill
+  disabled: true
+
+- insert:
+    - id: ui-skill-fuzzy
+      name: dsh-skill-fuzzy

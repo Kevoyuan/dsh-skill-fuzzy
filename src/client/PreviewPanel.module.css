@@ -1,0 +1,61 @@
+/* Description preview panel: the same elevated-surface treatment as the
+ * candidate menu (MenuView.module.css tokens) — r12, hairline border,
+ * shadow-lv3 — anchored to the composer top edge beside the menu, sharing
+ * the menu's bottom edge. */
+
+.panel {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 545px;
+  /* The inline max-width (calc(100% - left)) must bound the border box, or
+   * padding plus the hairline border push the panel past the anchor edge. */
+  box-sizing: border-box;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 340px;
+  max-height: 320px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--dsw-alias-border-inverted);
+  border-radius: 12px;
+  background: var(--dsw-specific-menu);
+  box-shadow: var(--dsw-shadow-lv3);
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+.name {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+.description {
+  min-height: 0;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Global override of the upstream MenuView row cap (element selectors pass
+ * through CSS Modules unhashed): .itemName carries max-width:40% +
+ * text-overflow:ellipsis for the name-plus-description row layout. This
+ * plugin's skill rows are name-only — exactly the rows whose sole span is
+ * the name (`:only-child`; rows with an icon or a description span have more
+ * children and stay capped) — so let the name take the full row width and
+ * drop the ellipsis; the absolutely-positioned menu then shrink-fits to the
+ * longest name (bounded by its own 537px design cap). */
+[role='listbox'] [role='option'] > span:only-child {
+  max-width: 100%;
+  text-overflow: clip;
+}
