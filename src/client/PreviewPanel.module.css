@@ -49,13 +49,14 @@
 
 /* Global override of the upstream MenuView row cap (element selectors pass
  * through CSS Modules unhashed): .itemName carries max-width:40% +
- * text-overflow:ellipsis for the name-plus-description row layout. This
- * plugin's skill rows are name-only — exactly the rows whose sole span is
- * the name (`:only-child`; rows with an icon or a description span have more
- * children and stay capped) — so let the name take the full row width and
- * drop the ellipsis; the absolutely-positioned menu then shrink-fits to the
- * longest name (bounded by its own 537px design cap). */
+ * text-overflow:ellipsis + nowrap for the name-plus-description row layout.
+ * This plugin's skill rows are name-only — exactly the rows whose sole span
+ * is the name (`:only-child`; rows with an icon or a description span have
+ * more children and stay capped). Cap the name at ~30 letters and let
+ * longer hyphenated names wrap to a second line instead of widening the
+ * menu or showing an ellipsis. */
 [role='listbox'] [role='option'] > span:only-child {
-  max-width: 100%;
-  text-overflow: clip;
+  max-width: 30ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
